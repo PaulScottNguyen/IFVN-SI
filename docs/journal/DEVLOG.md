@@ -3,6 +3,8 @@
 ## Table of Contents
 
 <!-- DEVLOG_TOC_START -->
+- [January 1, 2027 — Development Journal TOC Automation Debugged and Verified](#january-1-2027-development-journal-toc-automation-debugged-and-verified)
+- [January 1, 2027 — Initial Byte Vocabulary Implemented](#january-1-2027-initial-byte-vocabulary-implemented)
 - [January 1, 2027 — Documentation and Foundation Complete](#january-1-2027-documentation-and-foundation-complete)
 <!-- DEVLOG_TOC_END -->
 
@@ -10,9 +12,83 @@
 
 <!-- DEVLOG_HISTORY_START -->
 
-## January 1, 2027 — Documentation and Foundation Complete
+### January 1, 2027 — Development Journal TOC Automation Debugged and Verified
 
-### Completed
+#### Objective
+Ensure the development journal's Table of Contents is generated automatically from development history headings.
+
+#### Implementation
+- Reviewed `scripts/update_devlog_toc.py`.
+- Investigated why the script detected zero development entries.
+- Identified an incorrect Markdown heading-level check in `extract_headings()`.
+- Updated the heading detection condition from `## ` to `### `.
+- Adjusted the heading extraction offset from `line[3:]` to `line[4:]`.
+- Preserved the existing TOC and development history markers.
+
+#### Testing
+Executed:
+
+```powershell
+python scripts/update_devlog_toc.py
+```
+
+Initial result:
+
+```text
+DEVLOG TOC updated: 0 entries.
+```
+
+After correcting the heading detection:
+
+```text
+DEVLOG TOC updated: 2 entries.
+```
+
+Verified that the script successfully detected both development history entries and generated their corresponding Markdown links.
+
+#### Engineering Lessons
+- Markdown heading levels must match the document structure expected by automation scripts.
+- Incorrect string-prefix checks can silently produce incomplete results without raising errors.
+- Automated documentation should be tested against the actual structure of its input files.
+- Small, targeted fixes are preferable when the underlying implementation is otherwise correct.
+
+#### AI Assistance
+AI assisted with debugging the heading detection logic, explaining the cause of the issue, and recommending the minimal correction. The project developer inspected the script, applied the correction, and executed the verification command.
+
+### January 1, 2027 — Initial Byte Vocabulary Implemented
+
+#### Objective
+Implement the initial vocabulary for IFVN-BPE, containing all 256 possible byte values.
+
+#### Implementation
+- Created `src/tokenizer/vocabulary.py`.
+- Implemented `build_byte_vocabulary()`.
+- Assigned each byte value (0–255) its corresponding unique token ID.
+- Created `tests/test_vocabulary.py`.
+
+#### Testing
+Executed:
+
+```powershell
+python -m pytest tests/test_vocabulary.py -v -s
+```
+
+Results:
+- 5 tests collected.
+- 5 tests passed.
+- Verified vocabulary size, first and last byte mappings, token ID uniqueness, and complete byte-value coverage.
+
+#### Engineering Lessons
+- Vocabulary mappings must remain deterministic.
+- Token IDs must remain compatible with the model's learned embedding table.
+- Automated tests verify important vocabulary invariants.
+
+#### AI Assistance
+AI provided conceptual explanations, implementation guidance, and code review. The vocabulary implementation and test code were written by the project developer.
+
+### January 1, 2027 — Documentation and Foundation Complete
+
+#### Completed
 
 - Established the project documentation system.
 - Created the development journal.
@@ -22,7 +98,7 @@
 - Added Git directory placeholders using .gitkeep.
 - Finalized initial repository organization.
 
-### 1. Objective
+#### 1. Objective
 
 Establish the initial development environment, repository organization, and documentation structure for IFVN-SI (imfriendlyvn-Super Intelligence).
 
@@ -30,7 +106,7 @@ The objective was to create a maintainable foundation before beginning implement
 
 This includes preparing the development environment, organizing the source code structure, establishing project documentation, and verifying that the available hardware can be accessed through PyTorch.
 
-### 2. Project Overview
+#### 2. Project Overview
 
 IFVN-SI is an independent language model engineering project intended to provide hands-on experience with the internal components of a modern autoregressive language model.
 
@@ -47,7 +123,7 @@ The project is intended to explore and implement fundamental concepts including:
 
 The project emphasizes understanding and implementing the underlying algorithms rather than relying entirely on prebuilt language model implementations.
 
-### 3. Repository and Documentation Setup
+#### 3. Repository and Documentation Setup
 
 **Completed work:**
 
@@ -64,7 +140,7 @@ The documentation approach uses DEVLOG.md as the central chronological record of
 
 Technical documentation will be maintained separately when detailed explanations of individual components are needed.
 
-### 4. Development Environment
+#### 4. Development Environment
 
 **Operating System:** Windows  
 **Shell:** PowerShell  
@@ -85,7 +161,7 @@ The Python `py` launcher was unavailable in the environment. The standard `pytho
 
 A project-specific Python virtual environment (`.venv`) was established to isolate project dependencies.
 
-### 5. Hardware and Framework Verification
+#### 5. Hardware and Framework Verification
 
 PyTorch was installed and successfully imported.
 
@@ -109,7 +185,7 @@ CUDA availability and GPU detection do not, by themselves, establish that model 
 
 A dedicated GPU computation smoke test and subsequent training benchmarks remain separate verification tasks.
 
-### 6. Initial Architecture Direction
+#### 6. Initial Architecture Direction
 
 The initial architectural direction is a decoder-only Transformer using autoregressive next-token prediction.
 
@@ -131,7 +207,7 @@ The tokenizer is planned as a custom byte-level BPE implementation.
 
 The available GPU memory and system memory will be considered when selecting training configurations.
 
-### 7. Engineering Decisions
+#### 7. Engineering Decisions
 
 | Decision | Reason |
 |---|---|
@@ -144,7 +220,7 @@ The available GPU memory and system memory will be considered when selecting tra
 
 These decisions establish the initial direction and may be revised when implementation or experiments provide new evidence.
 
-### 8. AI Assistance and Attribution
+#### 8. AI Assistance and Attribution
 
 **AI-assisted activities:**
 
@@ -161,7 +237,7 @@ The specific division of independently performed work and AI-assisted implementa
 
 No completed tokenizer, neural network, or training implementation is claimed in this entry.
 
-### 9. Lessons Learned
+#### 9. Lessons Learned
 
 - Establishing a reproducible development environment is an important prerequisite for machine learning development.
 - CUDA availability should be distinguished from successful GPU computation.
@@ -169,7 +245,7 @@ No completed tokenizer, neural network, or training implementation is claimed in
 - A maintainable repository and development journal provide a foundation for tracking engineering progress.
 - Preliminary architecture specifications should be treated as hypotheses until validated through implementation and experimentation.
 
-### 10. Current Project Status
+#### 10. Current Project Status
 
 **Completed:**
 
@@ -189,7 +265,7 @@ No completed tokenizer, neural network, or training implementation is claimed in
 - Training pipeline.
 - Model evaluation and generation.
 
-### 11. Next Objective
+#### 11. Next Objective
 
 Begin development of **IFVN-BPE**, the custom byte-level Byte Pair Encoding tokenizer.
 

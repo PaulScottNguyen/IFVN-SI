@@ -1,9 +1,12 @@
-
 """
-IFVN-SI
-Automatically generate the DEVLOG table of contents.
+###############################################
+# Program: update_devlog_toc.py               #
+# Author: Quoc Bao Nguyen                     #
+# Date created: DEC 31 2026                   #
+# Last modified date: JAN 1 2027              #
+# Last modified by: Quoc Bao Nguyen           #
+###############################################
 """
-
 import re
 import unicodedata
 from pathlib import Path
@@ -58,8 +61,8 @@ def extract_headings(content: str) -> list[str]:
     headings = []
 
     for line in history.splitlines():
-        if line.startswith("## "):
-            headings.append(line[3:].strip())
+        if line.startswith("### "):
+            headings.append(line[4:].strip())
 
     return headings
 

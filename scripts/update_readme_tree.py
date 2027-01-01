@@ -1,8 +1,12 @@
 """
-IFVN-SI
-Automatically generate the repository tree inside README.md.
+###############################################
+# Program: update_readme_tree.py              #
+# Author: Quoc Bao Nguyen                     #
+# Date created: DEC 31 2026                   #
+# Last modified date: JAN 1 2027              #
+# Last modified by: Quoc Bao Nguyen           #
+###############################################
 """
-
 import subprocess
 from pathlib import Path
 
