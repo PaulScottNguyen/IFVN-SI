@@ -3,6 +3,7 @@
 ## Table of Contents
 
 <!-- DEVLOG_TOC_START -->
+- [January 1, 2027 — GitHub TOC Anchor Compatibility Fixed](#january-1-2027--github-toc-anchor-compatibility-fixed)
 - [January 1, 2027 — Byte Vocabulary Representation Improved](#january-1-2027--byte-vocabulary-representation-improved)
 - [January 1, 2027 — README Improvements and Project Branding](#january-1-2027--readme-improvements-and-project-branding)
 - [January 1, 2027 — Development Journal TOC Automation Debugged and Verified](#january-1-2027--development-journal-toc-automation-debugged-and-verified)
@@ -12,6 +13,25 @@
 
 ## Development History
 <!-- DEVLOG_HISTORY_START -->
+
+### January 1, 2027 — GitHub TOC Anchor Compatibility Fixed
+
+#### Problem
+The automatically generated Table of Contents links worked in VS Code Preview and exported HTML but failed to navigate correctly on GitHub.
+
+#### Cause
+The slug generator collapsed consecutive whitespace into a single hyphen using `\s+`. GitHub preserves the separate spaces when generating heading anchors after removing punctuation, resulting in a mismatch.
+
+#### Fix
+- Changed the whitespace replacement regex from `\s+` to `\s`.
+- Regenerated the Table of Contents.
+- Verified that TOC navigation works across GitHub, VS Code Preview, and exported HTML.
+
+#### Lessons Learned
+Markdown renderers can generate heading anchors differently. Platform-specific behavior must be considered when generating links automatically.
+
+#### AI Assistance
+AI assistance was used to investigate the anchor mismatch, compare rendered HTML behavior, and identify the regex correction. The implementation and verification were performed by the developer.
 
 ### January 1, 2027 — Byte Vocabulary Representation Improved
 
