@@ -85,7 +85,8 @@ the tracked files in this repository.
 IFVN-SI/
 ├── .github
 │   └── workflows
-│       └── tests.yml
+│       ├── tests.yml
+│       └── update-readme-tree.yml
 ├── configs
 │   └── ifvn_si_14m.yaml
 ├── data
@@ -101,6 +102,17 @@ IFVN-SI/
 │   └── TRAINING.md
 ├── outputs
 │   └── .gitkeep
+├── scripts
+│   └── update_readme_tree.py
+├── src
+│   └── ifvn_si
+│       └── tokenizer
+│           ├── __init__.py
+│           ├── bpe.py
+│           ├── encoding.py
+│           └── vocabulary.py
+├── tests
+│   └── test_tokenizer.py
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
