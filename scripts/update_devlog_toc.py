@@ -24,9 +24,7 @@ HISTORY_END = "<!-- DEVLOG_HISTORY_END -->"
 
 def create_slug(title: str) -> str:
     """Convert a Markdown heading into a GitHub-style anchor."""
-
     title = title.lower()
-
     characters = []
 
     for char in title:
@@ -37,10 +35,18 @@ def create_slug(title: str) -> str:
             characters.append(char)
 
     slug = "".join(characters)
+
+    # Collapse consecutive whitespace into one hyphen.
     slug = re.sub(r"\s+", "-", slug.strip())
 
     return slug
 
+def test_create_slug_with_em_dash(self):
+    heading = "January 1, 2027 — Byte Vocabulary Representation Improved"
+
+    expected = "january-1-2027-byte-vocabulary-representation-improved"
+
+    assert create_slug(heading) == expected
 
 def extract_headings(content: str) -> list[str]:
     """Extract development entry headings."""
