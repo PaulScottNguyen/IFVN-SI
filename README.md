@@ -93,7 +93,8 @@ IFVN-SI/
 │   └── README.md
 ├── docs
 │   ├── experiments
-│   │   └── .gitkeep
+│   │   ├── .gitkeep
+│   │   └── utf8_experiment.py
 │   ├── journal
 │   │   └── DEVLOG.md
 │   ├── ARCHITECTURE.md
@@ -108,12 +109,18 @@ IFVN-SI/
 ├── src
 │   └── ifvn_si
 │       └── tokenizer
+│           ├── __pycache__
+│           │   ├── __init__.cpython-313.pyc
+│           │   └── vocabulary.cpython-313.pyc
 │           ├── __init__.py
 │           ├── bpe.py
 │           ├── encoding.py
 │           └── vocabulary.py
 ├── tests
-│   └── test_tokenizer.py
+│   ├── __pycache__
+│   │   └── test_vocabulary.cpython-313-pytest-9.2.0.pyc
+│   ├── test_tokenizer.py
+│   └── test_vocabulary.py
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
