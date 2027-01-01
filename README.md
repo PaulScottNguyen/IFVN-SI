@@ -103,6 +103,7 @@ IFVN-SI/
 ├── outputs
 │   └── .gitkeep
 ├── scripts
+│   ├── update_devlog_toc.py
 │   └── update_readme_tree.py
 ├── src
 │   └── ifvn_si
