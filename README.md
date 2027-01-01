@@ -77,27 +77,37 @@ Training configurations will be adjusted according to available hardware resourc
 
 ## Project Structure
 
+The following structure is automatically generated from
+the tracked files in this repository.
+
+<!-- PROJECT_TREE_START -->
 ```text
 IFVN-SI/
-├── configs/
-├── data/
-├── docs/
-├── scripts/
-├── src/
-│   └── ifvn_si/
-│       ├── tokenizer/
-│       ├── data/
-│       ├── model/
-│       ├── training/
-│       ├── generation/
-│       ├── evaluation/
-│       └── utils/
-├── tests/
-├── outputs/
-├── README.md
+├── .github
+│   └── workflows
+│       └── tests.yml
+├── configs
+│   └── ifvn_si_14m.yaml
+├── data
+│   └── README.md
+├── docs
+│   ├── experiments
+│   │   └── .gitkeep
+│   ├── journal
+│   │   └── DEVLOG.md
+│   ├── ARCHITECTURE.md
+│   ├── EXPERIMENTS.md
+│   ├── TOKENIZER.md
+│   └── TRAINING.md
+├── outputs
+│   └── .gitkeep
+├── .gitattributes
+├── .gitignore
 ├── LICENSE
-└── pyproject.toml
+├── pyproject.toml
+└── README.md
 ```
+<!-- PROJECT_TREE_END -->
 
 ## Development Roadmap
 
@@ -136,6 +146,24 @@ Results will be published as experiments are completed. No performance or benchm
 **Understand it. Build it. Train it. Improve it.**
 
 The purpose of IFVN-SI is not simply to run an existing language model. It is to develop a deeper understanding of how language models work by building the essential components and training a model independently.
+
+## Learning and Development Philosophy
+
+IFVN-SI is developed through a hands-on,
+understanding-first engineering approach.
+
+Rather than relying on AI-generated implementations
+or existing pretrained models, the project emphasizes
+learning the underlying concepts, mathematics,
+algorithms, and engineering principles.
+
+AI tools are used as educational assistants for
+technical explanations, implementation guidance,
+code reviews, debugging, and architectural discussions.
+
+The goal is to develop the knowledge and practical
+skills required to independently design, implement,
+train, evaluate, and improve language models.
 
 ## Status
 
