@@ -158,6 +158,11 @@ IFVN-SI/
 │   └── workflows
 │       ├── tests.yml
 │       └── update-readme-tree.yml
+├── .offline-markdown-preview
+│   └── remote-images
+│       └── ba021f3538261e847d8686fb.svg
+├── .vscode
+│   └── settings.json
 ├── configs
 │   └── ifvn_si_14m.yaml
 ├── data
@@ -180,15 +185,23 @@ IFVN-SI/
 │   ├── update_devlog_toc.py
 │   └── update_readme_tree.py
 ├── src
-│   └── ifvn_si
-│       └── tokenizer
-│           ├── __pycache__
-│           │   ├── __init__.cpython-313.pyc
-│           │   └── vocabulary.cpython-313.pyc
-│           ├── __init__.py
-│           ├── bpe.py
-│           ├── encoding.py
-│           └── vocabulary.py
+│   ├── ifvn_si
+│   │   ├── __pycache__
+│   │   │   └── __init__.cpython-313.pyc
+│   │   ├── tokenizer
+│   │   │   ├── __pycache__
+│   │   │   │   ├── __init__.cpython-313.pyc
+│   │   │   │   └── vocabulary.cpython-313.pyc
+│   │   │   ├── __init__.py
+│   │   │   ├── bpe.py
+│   │   │   ├── encoding.py
+│   │   │   └── vocabulary.py
+│   │   └── __init__.py
+│   └── ifvn_si.egg-info
+│       ├── dependency_links.txt
+│       ├── PKG-INFO
+│       ├── SOURCES.txt
+│       └── top_level.txt
 ├── tests
 │   ├── __pycache__
 │   │   └── test_vocabulary.cpython-313-pytest-9.2.0.pyc
