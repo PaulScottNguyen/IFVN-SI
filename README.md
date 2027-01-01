@@ -163,6 +163,8 @@ IFVN-SI/
 ├── data
 │   └── README.md
 ├── docs
+│   ├── assets
+│   │   └── ifvn-si-logo.png
 │   ├── experiments
 │   │   ├── .gitkeep
 │   │   └── utf8_experiment.py
