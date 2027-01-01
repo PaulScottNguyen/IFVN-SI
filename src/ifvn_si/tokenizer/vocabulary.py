@@ -11,7 +11,7 @@
 def build_byte_vocabulary():
     vocab = {}
     for i in range(256):
-        vocab[i] = i
+        vocab[bytes([i])] = i
     return vocab
 
 """

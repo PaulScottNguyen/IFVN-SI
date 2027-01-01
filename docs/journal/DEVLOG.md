@@ -12,6 +12,63 @@
 
 <!-- DEVLOG_HISTORY_START -->
 
+### January 1, 2027 — Byte Vocabulary Representation Improved
+
+#### Objective
+Improve the initial byte vocabulary representation to support future Byte Pair Encoding (BPE) implementation.
+
+#### Previous Implementation
+The original vocabulary used an integer-to-integer mapping:
+
+```python
+vocab[i] = i
+```
+
+Although this correctly represented the initial 256 byte IDs, it did not explicitly represent token byte sequences.
+
+#### Implementation
+Changed the vocabulary representation to bytes-to-token-ID:
+
+```python
+vocab[bytes([i])] = i
+```
+
+Each initial vocabulary entry now uses:
+- Key: A single-byte Python `bytes` object.
+- Value: An integer token ID ranging from 0 to 255.
+
+This representation supports future BPE merges, where multiple byte sequences can be combined into larger tokens and assigned new IDs.
+
+#### Testing
+Updated `tests/test_vocabulary.py` to verify the new representation.
+
+Seven tests were executed successfully:
+
+- Vocabulary size is exactly 256.
+- First byte maps to token ID 0.
+- Last byte maps to token ID 255.
+- All token IDs are unique.
+- All 256 single-byte sequences exist.
+- Every vocabulary key is a `bytes` object.
+- Every initial vocabulary key contains exactly one byte.
+
+**Test result:** 7 passed in 0.05 seconds.
+
+#### Development Environment
+Resolved Python interpreter and package import configuration issues in VS Code.
+
+Configured the project to be importable from its `src` layout and verified that pytest runs using the project's virtual environment.
+
+#### Lessons Learned
+- Vocabulary representation should accommodate future BPE merges.
+- Python `bytes` objects are different from strings containing byte representations.
+- A vocabulary maps token representations to IDs; it does not need to use the same data type for both.
+- Testing key types and lengths helps verify the vocabulary's structural correctness.
+- Editable package installation makes source packages accessible during development.
+
+#### AI Assistance
+AI assisted with architectural discussion, vocabulary representation recommendations, test design, and Python environment troubleshooting. The developer implemented the changes and executed the tests to verify correctness.
+
 ### January 1, 2027 — README Improvements and Project Branding
 
 #### Objective

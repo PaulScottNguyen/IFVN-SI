@@ -10,6 +10,7 @@
 from ifvn_si.tokenizer.vocabulary import build_byte_vocabulary
 
 class TestVocabulary():
+
     def test_vocabulary_size(self):
         vocab = build_byte_vocabulary()
         print("Vocabulary size:", len(vocab))
@@ -17,13 +18,13 @@ class TestVocabulary():
 
     def test_first_byte(self):
         vocab = build_byte_vocabulary()
-        print("First byte:", vocab[0])
-        assert vocab[0] == 0
+        print("First byte:", vocab[b'\x00'])
+        assert vocab[b'\x00'] == 0
 
     def test_last_byte(self):
         vocab = build_byte_vocabulary()
-        print("Last byte:", vocab[255])
-        assert vocab[255] == 255
+        print("Last byte:", vocab[b'\xff'])
+        assert vocab[b'\xff'] == 255
 
     def test_unique_tokens(self):
         vocab = build_byte_vocabulary()
@@ -32,11 +33,19 @@ class TestVocabulary():
 
     def test_all_byte_values_exist(self):
         vocab = build_byte_vocabulary()
-        print("Exist IDs:", set(vocab.keys()))
-        assert set(vocab.keys()) == set(range(256))
+        expected_bytes = {bytes([i]) for i in range(256)}
+        print("Existing byte tokens:", len(vocab.keys()))
+        assert set(vocab.keys()) == expected_bytes
+
+    def test_key_types(self):
+        vocab = build_byte_vocabulary()
+        assert all(isinstance(key, bytes) for key in vocab.keys())
+
+    def test_key_lengths(self):
+        vocab = build_byte_vocabulary()
+        assert all(len(key) == 1 for key in vocab.keys())
 
 def main():
-
     test = TestVocabulary()
 
     test.test_vocabulary_size()
@@ -44,6 +53,8 @@ def main():
     test.test_last_byte()
     test.test_unique_tokens()
     test.test_all_byte_values_exist()
+    test.test_key_types()
+    test.test_key_lengths()
 
 if __name__ == "__main__":
     main()
