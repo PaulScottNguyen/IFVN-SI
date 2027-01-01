@@ -1,5 +1,47 @@
 # IFVN-SI
 
+<table>
+  <tr>
+    <td width="40%" align="center" valign="middle">
+      <img
+        src="docs/assets/ifvn-si-logo.png"
+        width="420"
+        alt="IFVN-SI Logo"
+      />
+    </td>
+    <td width="60%" valign="middle">
+      <h1>IFVN-SI</h1>
+      <h3>Imfriendlyvn-Super Intelligence</h3>
+    </td>
+  </tr>
+</table>
+
+```
+          _____                    _____                    _____                    _____                    _____                    _____          
+         /\    \                  /\    \                  /\    \                  /\    \                  /\    \                  /\    \         
+        /::\    \                /::\    \                /::\____\                /::\____\                /::\    \                /::\    \        
+        \:::\    \              /::::\    \              /:::/    /               /::::|   |               /::::\    \               \:::\    \       
+         \:::\    \            /::::::\    \            /:::/    /               /:::::|   |              /::::::\    \               \:::\    \      
+          \:::\    \          /:::/\:::\    \          /:::/    /               /::::::|   |             /:::/\:::\    \               \:::\    \     
+           \:::\    \        /:::/__\:::\    \        /:::/____/               /:::/|::|   |            /:::/__\:::\    \               \:::\    \    
+           /::::\    \      /::::\   \:::\    \       |::|    |               /:::/ |::|   |            \:::\   \:::\    \              /::::\    \   
+  ____    /::::::\    \    /::::::\   \:::\    \      |::|    |     _____    /:::/  |::|   | _____    ___\:::\   \:::\    \    ____    /::::::\    \  
+ /\   \  /:::/\:::\    \  /:::/\:::\   \:::\    \     |::|    |    /\    \  /:::/   |::|   |/\    \  /\   \:::\   \:::\    \  /\   \  /:::/\:::\    \ 
+/::\   \/:::/  \:::\____\/:::/  \:::\   \:::\____\    |::|    |   /::\____\/:: /    |::|   /::\____\/::\   \:::\   \:::\____\/::\   \/:::/  \:::\____\
+\:::\  /:::/    \::/    /\::/    \:::\   \::/    /    |::|    |  /:::/    /\::/    /|::|  /:::/    /\:::\   \:::\   \::/    /\:::\  /:::/    \::/    /
+ \:::\/:::/    / \/____/  \/____/ \:::\   \/____/     |::|    | /:::/    /  \/____/ |::| /:::/    /  \:::\   \:::\   \/____/  \:::\/:::/    / \/____/ 
+  \::::::/    /                    \:::\    \         |::|____|/:::/    /           |::|/:::/    /    \:::\   \:::\    \       \::::::/    /          
+   \::::/____/                      \:::\____\        |:::::::::::/    /            |::::::/    /      \:::\   \:::\____\       \::::/____/           
+    \:::\    \                       \::/    /        \::::::::::/____/             |:::::/    /        \:::\  /:::/    /        \:::\    \           
+     \:::\    \                       \/____/          ~~~~~~~~~~                   |::::/    /          \:::\/:::/    /          \:::\    \          
+      \:::\    \                                                                    /:::/    /            \::::::/    /            \:::\    \         
+       \:::\____\                                                                  /:::/    /              \::::/    /              \:::\____\        
+        \::/    /                                                                  \::/    /                \::/    /                \::/    /        
+         \/____/                                                                    \/____/                  \/____/                  \/____/         
+                                                                                                                                                      
+
+```
+
 ### Imfriendlyvn-Super Intelligence
 
 **Building a language model from the ground up.**
@@ -13,6 +55,20 @@ This project is being developed independently using Python and PyTorch, with an 
 > IFVN-SI is a personal AI research and engineering project. Its name represents the project's identity and aspirations, not a claim of artificial general intelligence or superintelligence.
 
 ---
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/Framework-PyTorch-ee4c2c.svg)](https://pytorch.org/)
+[![Status](https://img.shields.io/badge/Status-Early%20Development-orange.svg)](#status)
+[![Build](https://img.shields.io/badge/Build-In%20Development-lightgrey.svg)](#development-approach)
+
+## Project Highlights
+
+- **From Scratch:** Model architecture and training developed from randomly initialized weights.
+- **Custom Tokenizer:** Building an independent byte-level BPE tokenizer.
+- **GPU Accelerated:** PyTorch and CUDA support.
+- **Learning Driven:** Focused on understanding the mathematics and engineering behind language models.
+- **Reproducible Development:** Experiments, implementation decisions, and testing documented throughout development.
 
 ## Project Goals
 
@@ -75,6 +131,21 @@ PyTorch will provide tensor operations, GPU acceleration, and automatic differen
 
 Training configurations will be adjusted according to available hardware resources.
 
+## Documentation
+
+Project documentation is maintained alongside the source code.
+
+| Document | Description |
+|---|---|
+| [Development Journal](docs/journal/DEVLOG.md) | Chronological development history, engineering decisions, lessons learned, testing, and AI attribution. |
+| [Architecture](docs/ARCHITECTURE.md) | Model architecture and design specifications. |
+| [Tokenizer](docs/TOKENIZER.md) | Tokenizer design, algorithms, and implementation details. |
+| [Training](docs/TRAINING.md) | Training methodology and configuration. |
+| [Experiments](docs/EXPERIMENTS.md) | Experiment records and evaluation results. |
+| [Dataset Documentation](data/README.md) | Dataset organization and preparation information. |
+
+The development journal is the primary record of the project's engineering progress.
+
 ## Project Structure
 
 The following structure is automatically generated from
@@ -131,8 +202,19 @@ IFVN-SI/
 
 ## Development Roadmap
 
-- [ ] Environment and GPU configuration
-- [ ] Custom BPE tokenizer
+- [x] Initial repository and development environment setup
+- [x] Initial byte vocabulary implementation (256 byte values)
+- [x] Initial byte vocabulary unit tests (5 passing)
+- [x] Development journal and TOC automation
+- [ ] Complete custom byte-level BPE tokenizer
+  - [x] Initial byte vocabulary
+  - [ ] Pre-tokenization
+  - [ ] BPE training and merge generation
+  - [ ] Text encoding
+  - [ ] Text decoding
+  - [ ] Tokenizer serialization
+  - [ ] Comprehensive tokenizer testing
+- [ ] Dedicated GPU computation smoke test
 - [ ] Dataset preparation and preprocessing
 - [ ] Token embeddings and positional representations
 - [ ] Causal self-attention
@@ -190,6 +272,13 @@ train, evaluate, and improve language models.
 **Early development — architecture and implementation in progress.**
 
 No pretrained model is being used as the foundation of IFVN-SI.
+
+## Repository Statistics
+
+![GitHub repo size](https://img.shields.io/github/repo-size/PaulScottNguyen/IFVN-SI)
+![GitHub last commit](https://img.shields.io/github/last-commit/PaulScottNguyen/IFVN-SI)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/m/PaulScottNguyen/IFVN-SI)
+![GitHub contributors](https://img.shields.io/github/contributors/PaulScottNguyen/IFVN-SI)
 
 ## Author
 

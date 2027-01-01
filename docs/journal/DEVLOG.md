@@ -12,6 +12,69 @@
 
 <!-- DEVLOG_HISTORY_START -->
 
+### January 1, 2027 — README Improvements and Project Branding
+
+#### Objective
+
+Improve the IFVN-SI repository's presentation, documentation accessibility, and visual identity before the next Git commit.
+
+#### README Improvements
+
+- Added a dedicated documentation section linking to the project's documentation files.
+- Updated the development roadmap to reflect completed and pending work.
+- Added repository badges for the Apache 2.0 license, Python, PyTorch, and development status.
+- Explored GitHub repository statistics badges for repository size, commits, and contributors.
+- Improved the README's overall organization and presentation.
+
+#### Visual Identity and Logo
+
+- Created an original IFVN-SI logo using Canva.
+- Established a neon futuristic visual direction using multicolor gradients against a dark background.
+- Refined the geometric monogram with neon glow effects.
+- Chose PNG as the primary logo format to preserve the original gradients and visual effects.
+- Discussed high-resolution exports and transparent backgrounds for flexible use.
+
+#### README Logo Integration
+
+- Designed a two-column header layout.
+- Positioned the square logo on the left.
+- Reserved the right side for the project name, full name, and description.
+- Discussed displaying the high-resolution PNG at a larger size without unnecessarily reducing the source image resolution.
+
+#### Additional Design Exploration
+
+- Explored using ASCII art instead of a conventional image banner.
+- Discussed the limitations of customizing GitHub's native website background, typography, and global CSS.
+- Considered GitHub Pages as a possible future solution for a fully customized project website.
+- Discussed copyright notices and the distinction between the repository's Apache 2.0 license and separately licensed logo artwork.
+
+#### Lessons Learned
+
+- PNG is suitable for gradient-heavy artwork and does not need to be converted into SVG.
+- Display dimensions and original image resolution are two different things.
+- A consistent visual identity should work across README files, icons, banners, and project documentation.
+- GitHub README styling has limitations because repository owners cannot override GitHub's global interface CSS.
+- Copyright and licensing decisions should distinguish original artwork from third-party design assets.
+
+#### AI Assistance
+
+AI assistance was used for:
+- README organization and presentation suggestions.
+- Badge and repository statistics recommendations.
+- Logo design feedback and visual identity suggestions.
+- PNG export and resolution guidance.
+- README HTML layout suggestions.
+- Copyright and licensing explanations.
+
+The developer created the logo artwork in Canva and made the project-specific design decisions. AI assistance provided feedback and implementation guidance.
+
+#### Validation Status
+
+- README editing completed.
+- Logo design created.
+- Final repository review and Git verification pending.
+- Changes have not yet been confirmed committed or pushed.
+
 ### January 1, 2027 — Development Journal TOC Automation Debugged and Verified
 
 #### Objective
