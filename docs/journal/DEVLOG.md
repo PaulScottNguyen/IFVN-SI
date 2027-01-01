@@ -11,7 +11,6 @@
 <!-- DEVLOG_TOC_END -->
 
 ## Development History
-
 <!-- DEVLOG_HISTORY_START -->
 
 ### January 1, 2027 — Byte Vocabulary Representation Improved
