@@ -172,6 +172,7 @@ IFVN-SI/
 │   │   └── ifvn-si-logo.png
 │   ├── experiments
 │   │   ├── .gitkeep
+│   │   ├── compare_cl100k.py
 │   │   └── utf8_experiment.py
 │   ├── journal
 │   │   └── DEVLOG.md
@@ -191,20 +192,26 @@ IFVN-SI/
 │   │   ├── tokenizer
 │   │   │   ├── __pycache__
 │   │   │   │   ├── __init__.cpython-313.pyc
+│   │   │   │   ├── pre_tokenizer.cpython-313.pyc
 │   │   │   │   └── vocabulary.cpython-313.pyc
 │   │   │   ├── __init__.py
 │   │   │   ├── bpe.py
 │   │   │   ├── encoding.py
+│   │   │   ├── pre_tokenizer.py
 │   │   │   └── vocabulary.py
 │   │   └── __init__.py
 │   └── ifvn_si.egg-info
 │       ├── dependency_links.txt
 │       ├── PKG-INFO
+│       ├── requires.txt
 │       ├── SOURCES.txt
 │       └── top_level.txt
 ├── tests
 │   ├── __pycache__
+│   │   ├── test_pre_tokenizer.cpython-313-pytest-9.2.0.pyc
+│   │   ├── test_tokenizer.cpython-313-pytest-9.2.0.pyc
 │   │   └── test_vocabulary.cpython-313-pytest-9.2.0.pyc
+│   ├── test_pre_tokenizer.py
 │   ├── test_tokenizer.py
 │   └── test_vocabulary.py
 ├── .gitattributes
