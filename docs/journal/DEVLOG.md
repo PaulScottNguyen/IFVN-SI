@@ -3,6 +3,7 @@
 ## Table of Contents
 
 <!-- DEVLOG_TOC_START -->
+- [January 1, 2027 — GitHub TOC Anchor Compatibility Revisited](#january-1-2027--github-toc-anchor-compatibility-revisited)
 - [January 1, 2027 — Regex-Based Pre-tokenization Implemented and Verified](#january-1-2027--regex-based-pre-tokenization-implemented-and-verified)
 - [January 1, 2027 — GitHub TOC Anchor Compatibility Fixed](#january-1-2027--github-toc-anchor-compatibility-fixed)
 - [January 1, 2027 — Byte Vocabulary Representation Improved](#january-1-2027--byte-vocabulary-representation-improved)
@@ -14,6 +15,44 @@
 
 ## Development History
 <!-- DEVLOG_HISTORY_START -->
+
+### January 1, 2027 — GitHub TOC Anchor Compatibility Revisited
+
+#### Problem
+
+After adding the pre-tokenization development entry and regenerating the Table of Contents, the newly generated TOC links stopped navigating correctly.
+
+The issue occurred because the generated heading anchors differed between GitHub and the local HTML exporter.
+
+#### Investigation
+
+- Compared the generated TOC links with the actual heading IDs in exported HTML.
+- Identified different whitespace normalization behavior between GitHub and the HTML exporter.
+- The `\s` replacement generated separate hyphens for consecutive whitespace characters.
+- The `\s+` replacement collapsed consecutive whitespace into a single hyphen.
+
+#### Resolution
+
+- Tested changing the whitespace replacement regex from `\s` to `\s+`.
+- Confirmed that the change restored navigation in VS Code Preview and exported HTML.
+- However, this change reintroduced the GitHub navigation incompatibility.
+- Decided to prioritize GitHub compatibility because GitHub is the project's primary documentation platform.
+- Restored the original GitHub-compatible implementation:
+
+  `slug = re.sub(r"\s", "-", slug.strip())`
+
+- Kept the local HTML exporter's different anchor behavior outside the project's requirements.
+
+#### Lessons Learned
+
+- Different Markdown renderers can generate different heading IDs from the same Markdown heading.
+- A TOC generator must follow the anchor-generation rules of its primary publishing platform.
+- Fixing compatibility with one renderer can introduce regressions in another.
+- Verification must target the actual platform where the documentation will be published.
+
+#### AI Assistance
+
+AI assistance was used to investigate the anchor mismatch, compare generated links and heading IDs, and evaluate alternative whitespace normalization approaches. The developer tested the changes and selected GitHub compatibility as the project's priority.
 
 #### January 1, 2027 — TOC Anchor Compatibility Debugging
 
