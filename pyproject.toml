@@ -7,7 +7,7 @@ name = "ifvn-si"
 version = "0.0.1"
 description = "IFVN-SI LLM."
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["regex"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

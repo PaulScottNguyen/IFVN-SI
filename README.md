@@ -223,7 +223,7 @@ IFVN-SI/
 - [x] Development journal and TOC automation
 - [ ] Complete custom byte-level BPE tokenizer
   - [x] Initial byte vocabulary
-  - [ ] Pre-tokenization
+  - [x] Pre-tokenization
   - [ ] BPE training and merge generation
   - [ ] Text encoding
   - [ ] Text decoding

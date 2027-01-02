@@ -3,16 +3,110 @@
 ## Table of Contents
 
 <!-- DEVLOG_TOC_START -->
-- [January 1, 2027 — GitHub TOC Anchor Compatibility Fixed](#january-1-2027--github-toc-anchor-compatibility-fixed)
-- [January 1, 2027 — Byte Vocabulary Representation Improved](#january-1-2027--byte-vocabulary-representation-improved)
-- [January 1, 2027 — README Improvements and Project Branding](#january-1-2027--readme-improvements-and-project-branding)
-- [January 1, 2027 — Development Journal TOC Automation Debugged and Verified](#january-1-2027--development-journal-toc-automation-debugged-and-verified)
-- [January 1, 2027 — Initial Byte Vocabulary Implemented](#january-1-2027--initial-byte-vocabulary-implemented)
-- [January 1, 2027 — Documentation and Foundation Complete](#january-1-2027--documentation-and-foundation-complete)
+- [January 1, 2027 — Regex-Based Pre-tokenization Implemented and Verified](#january-1-2027-regex-based-pre-tokenization-implemented-and-verified)
+- [January 1, 2027 — GitHub TOC Anchor Compatibility Fixed](#january-1-2027-github-toc-anchor-compatibility-fixed)
+- [January 1, 2027 — Byte Vocabulary Representation Improved](#january-1-2027-byte-vocabulary-representation-improved)
+- [January 1, 2027 — README Improvements and Project Branding](#january-1-2027-readme-improvements-and-project-branding)
+- [January 1, 2027 — Development Journal TOC Automation Debugged and Verified](#january-1-2027-development-journal-toc-automation-debugged-and-verified)
+- [January 1, 2027 — Initial Byte Vocabulary Implemented](#january-1-2027-initial-byte-vocabulary-implemented)
+- [January 1, 2027 — Documentation and Foundation Complete](#january-1-2027-documentation-and-foundation-complete)
 <!-- DEVLOG_TOC_END -->
 
 ## Development History
 <!-- DEVLOG_HISTORY_START -->
+
+#### January 1, 2027 — TOC Anchor Compatibility Debugging
+
+While updating the development journal with the new pre-tokenization entry, another Table of Contents navigation issue occurred.
+
+**Problem**
+
+The newly generated TOC link did not navigate to its corresponding heading in VS Code Preview or exported HTML, even though the TOC generator successfully detected all seven entries.
+
+**Investigation**
+
+- Compared the generated TOC link with the actual HTML heading ID.
+- Identified a mismatch caused by different whitespace normalization rules.
+- The TOC generator used `\s` to replace each whitespace character individually, producing consecutive hyphens around removed punctuation.
+- The HTML exporter collapsed consecutive whitespace into a single hyphen.
+
+**Fix**
+
+- Changed the whitespace replacement regex in `create_slug()` from `\s` back to `\s+`.
+- Regenerated the Table of Contents using `scripts/update_devlog_toc.py`.
+- Verified that the updated TOC links work in VS Code Preview and exported HTML.
+
+**Verification Status**
+
+- VS Code Preview: Passed.
+- Exported HTML: Passed.
+- GitHub: Pending verification after pushing the changes.
+
+**Lessons Learned**
+
+Different Markdown renderers may normalize heading whitespace differently. A generated TOC must be tested against each target renderer to ensure its links match the actual heading IDs.
+
+**AI Assistance**
+
+AI assistance was used to investigate the anchor mismatch, compare generated HTML links and heading IDs, and identify the whitespace normalization correction. The developer modified the script and verified the local navigation behavior.
+
+### January 1, 2027 — Regex-Based Pre-tokenization Implemented and Verified
+
+#### Objective
+
+Implement the pre-tokenization component for the custom byte-level BPE tokenizer. The component must split input text into meaningful segments while preserving every character and maintaining compatibility with the selected GPT-4-style tokenization pattern.
+
+#### Implementation
+
+- Updated `pyproject.toml` to include `regex` as a project dependency.
+- Created `src/ifvn_si/tokenizer/pre_tokenizer.py`.
+- Selected regex-based pre-tokenization instead of whitespace-based splitting.
+- Used the third-party `regex` package to support Unicode properties such as `\p{L}` and `\p{N}`, which are not supported by Python's built-in `re` module.
+- Implemented the GPT-4-style `cl100k_base` pre-tokenization pattern.
+- Implemented `validate_coverage()` to verify that regex matches cover the complete input without gaps or overlaps.
+- Implemented `pre_tokenize()` to return matched text segments while checking that the original input is fully covered.
+- Preserved whitespace, punctuation, line endings, contractions, and Unicode characters.
+
+#### Reference Comparison
+
+Created `docs/experiments/compare_cl100k.py` to compare the custom pre-tokenizer against the reference implementation provided by `tiktoken`.
+
+- Retrieved the reference pattern from `tiktoken` for development-time comparison.
+- Verified that the custom regex pattern is identical to the reference pattern.
+- Compared token segmentation across 24 test inputs.
+- Covered contractions, whitespace, newlines, numbers, punctuation, Vietnamese, Chinese, Japanese, emoji, and Unicode combining characters.
+- Verified lossless reconstruction by joining the resulting segments and comparing them with the original input.
+
+All 24 comparison cases passed.
+
+#### Unit Testing
+
+Created `tests/test_pre_tokenizer.py` to test the pre-tokenization implementation.
+
+- Tested complete text coverage and missing characters.
+- Tested empty input and newline handling.
+- Tested Unicode input and invalid regex patterns.
+- Tested GPT-4-style segmentation.
+- Added parameterized edge cases covering contractions, whitespace, line endings, numbers, punctuation, Chinese text, emoji, and combining characters.
+- Verified lossless reconstruction.
+
+The complete project test suite passed:
+
+- Byte vocabulary tests: 7 passed.
+- Pre-tokenizer tests: 21 passed.
+- **Total: 28 passed.**
+
+#### Lessons Learned
+
+- Pre-tokenization boundaries directly affect which byte sequences can be merged during BPE training.
+- Unicode-aware regex support is important for multilingual text.
+- Complete coverage is necessary to avoid silently losing whitespace or other characters.
+- Reference comparison provides a useful way to validate tokenizer behavior beyond manually chosen expected outputs.
+- The same pre-tokenization rules must eventually be used during both tokenizer training and inference.
+
+#### AI Assistance
+
+AI assistance was used to explain regex-based pre-tokenization, investigate Unicode regex behavior, guide the implementation of coverage validation, and review the reference comparison and unit tests. The developer implemented the code, conducted the experiments, and ran the tests.
 
 ### January 1, 2027 — GitHub TOC Anchor Compatibility Fixed
 

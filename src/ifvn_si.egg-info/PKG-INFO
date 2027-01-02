@@ -1,5 +1,8 @@
 Metadata-Version: 2.4
-Name: ifvn_si
-Version: 0.0.0
+Name: ifvn-si
+Version: 0.0.1
+Summary: IFVN-SI LLM.
+Requires-Python: >=3.13
 License-File: LICENSE
+Requires-Dist: regex
 Dynamic: license-file

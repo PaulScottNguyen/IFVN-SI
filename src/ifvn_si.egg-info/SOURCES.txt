@@ -5,10 +5,13 @@ src/ifvn_si/__init__.py
 src/ifvn_si.egg-info/PKG-INFO
 src/ifvn_si.egg-info/SOURCES.txt
 src/ifvn_si.egg-info/dependency_links.txt
+src/ifvn_si.egg-info/requires.txt
 src/ifvn_si.egg-info/top_level.txt
 src/ifvn_si/tokenizer/__init__.py
 src/ifvn_si/tokenizer/bpe.py
 src/ifvn_si/tokenizer/encoding.py
+src/ifvn_si/tokenizer/pre_tokenizer.py
 src/ifvn_si/tokenizer/vocabulary.py
+tests/test_pre_tokenizer.py
 tests/test_tokenizer.py
 tests/test_vocabulary.py

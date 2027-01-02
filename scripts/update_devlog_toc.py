@@ -36,8 +36,7 @@ def create_slug(title: str) -> str:
 
     slug = "".join(characters)
 
-    # Collapse consecutive whitespace into one hyphen.
-    slug = re.sub(r"\s", "-", slug.strip())
+    slug = re.sub(r"\s+", "-", slug.strip())
 
     return slug
 
