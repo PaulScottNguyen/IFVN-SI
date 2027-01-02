@@ -3,13 +3,13 @@
 ## Table of Contents
 
 <!-- DEVLOG_TOC_START -->
-- [January 1, 2027 — Regex-Based Pre-tokenization Implemented and Verified](#january-1-2027-regex-based-pre-tokenization-implemented-and-verified)
-- [January 1, 2027 — GitHub TOC Anchor Compatibility Fixed](#january-1-2027-github-toc-anchor-compatibility-fixed)
-- [January 1, 2027 — Byte Vocabulary Representation Improved](#january-1-2027-byte-vocabulary-representation-improved)
-- [January 1, 2027 — README Improvements and Project Branding](#january-1-2027-readme-improvements-and-project-branding)
-- [January 1, 2027 — Development Journal TOC Automation Debugged and Verified](#january-1-2027-development-journal-toc-automation-debugged-and-verified)
-- [January 1, 2027 — Initial Byte Vocabulary Implemented](#january-1-2027-initial-byte-vocabulary-implemented)
-- [January 1, 2027 — Documentation and Foundation Complete](#january-1-2027-documentation-and-foundation-complete)
+- [January 1, 2027 — Regex-Based Pre-tokenization Implemented and Verified](#january-1-2027--regex-based-pre-tokenization-implemented-and-verified)
+- [January 1, 2027 — GitHub TOC Anchor Compatibility Fixed](#january-1-2027--github-toc-anchor-compatibility-fixed)
+- [January 1, 2027 — Byte Vocabulary Representation Improved](#january-1-2027--byte-vocabulary-representation-improved)
+- [January 1, 2027 — README Improvements and Project Branding](#january-1-2027--readme-improvements-and-project-branding)
+- [January 1, 2027 — Development Journal TOC Automation Debugged and Verified](#january-1-2027--development-journal-toc-automation-debugged-and-verified)
+- [January 1, 2027 — Initial Byte Vocabulary Implemented](#january-1-2027--initial-byte-vocabulary-implemented)
+- [January 1, 2027 — Documentation and Foundation Complete](#january-1-2027--documentation-and-foundation-complete)
 <!-- DEVLOG_TOC_END -->
 
 ## Development History
